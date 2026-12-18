@@ -70,23 +70,31 @@ Carousels must:
 1. Stay within parent container boundaries
 2. Use `overflow-x-auto` for horizontal scrolling
 3. Have items that respect container width
-4. Arrows positioned at container edges, not carousel edges
+4. Have 32px horizontal padding (`padding: 2rem 2rem`) for balanced centering
+5. Arrows positioned via CSS at wrapper edges, slightly outside
 
 ### Carousel Structure
 ```html
 <div class="relative">
-  <!-- Arrows positioned absolutely within container -->
-  <button class="absolute left-0 ...">←</button>
-  <button class="absolute right-0 ...">→</button>
+  <!-- Arrows positioned via CSS, slightly outside wrapper edges -->
+  <button class="carousel-arrow carousel-arrow-left absolute top-1/2 -translate-y-1/2 ...">←</button>
+  <button class="carousel-arrow carousel-arrow-right absolute top-1/2 -translate-y-1/2 ...">→</button>
   
   <!-- Carousel content -->
-  <div class="overflow-x-auto">
-    <div class="flex gap-6">
-      <!-- Items -->
+  <div class="carousel-wrapper overflow-x-auto">
+    <div class="carousel-container">
+      <!-- Items (32px padding on both sides for centering) -->
     </div>
   </div>
 </div>
 ```
+
+### Arrow Positioning (CSS-controlled, responsive)
+| Breakpoint | Left Arrow | Right Arrow |
+|------------|------------|-------------|
+| Mobile (<768px) | Hidden | Hidden |
+| Tablet (≥768px) | `left: -1rem` | `right: -1rem` |
+| Desktop (≥1024px) | `left: -1.5rem` | `right: -1.5rem` |
 
 ## Common Issues to Avoid
 

@@ -56,7 +56,7 @@ const albums = [
     <div class="relative fade-in">
       <!-- Left Arrow -->
       <button
-        class="carousel-arrow carousel-arrow-left absolute left-4 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        class="carousel-arrow carousel-arrow-left absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         data-carousel-prev
         aria-label="Anterior"
       >
@@ -89,7 +89,7 @@ const albums = [
 
       <!-- Right Arrow -->
       <button
-        class="carousel-arrow carousel-arrow-right absolute right-4 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        class="carousel-arrow carousel-arrow-right absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         data-carousel-next
         aria-label="Siguiente"
       >
@@ -109,6 +109,21 @@ const albums = [
 
   if (discographyCarousel && prevBtn && nextBtn) {
     const scrollAmount = 240;
+
+    // Center first item on page load
+    function centerFirstItem() {
+      const firstItem = discographyCarousel.querySelector('.carousel-item');
+      if (firstItem) {
+        const containerWidth = discographyCarousel.offsetWidth;
+        const itemWidth = firstItem.offsetWidth;
+        const itemLeft = firstItem.offsetLeft;
+        const scrollPosition = itemLeft - (containerWidth / 2) + (itemWidth / 2);
+        discographyCarousel.scrollLeft = Math.max(0, scrollPosition);
+      }
+    }
+
+    // Run after a short delay to ensure layout is complete
+    setTimeout(centerFirstItem, 100);
 
     function updateArrowStates() {
       const { scrollLeft, scrollWidth, clientWidth } = discographyCarousel;
