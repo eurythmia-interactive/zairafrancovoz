@@ -1,0 +1,121 @@
+---
+const navItems = [
+  { label: "Home", href: "#" },
+  { label: "Acerca de", href: "#acerca-de" },
+  { label: "Discografía", href: "#discografia" },
+  { label: "Conciertos", href: "#conciertos" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-nav">
+  <div class="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-6 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="z-50">
+      <img
+        src="/images/109x87_logo.jpg"
+        alt="Zaira Franco"
+        class="h-16 md:h-20 w-auto"
+      />
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href} class="nav-link">
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="md:hidden z-50 text-white"
+      id="mobile-menu-btn"
+      aria-label="Abrir menú"
+    >
+      <svg
+        class="w-8 h-8"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"
+        ></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button
+      class="absolute top-6 right-6 text-white"
+      id="mobile-menu-close"
+      aria-label="Cerrar menú"
+    >
+      <svg
+        class="w-8 h-8"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+    <ul class="flex flex-col items-center gap-8">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="text-white text-2xl tracking-widest uppercase hover:text-accent transition-colors"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const menuClose = document.getElementById("mobile-menu-close");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn?.addEventListener("click", () => {
+    mobileMenu?.classList.add("open");
+  });
+
+  menuClose?.addEventListener("click", () => {
+    mobileMenu?.classList.remove("open");
+  });
+
+  // Close menu on link click
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+    });
+  });
+
+  // Navbar background on scroll
+  const nav = document.getElementById("main-nav");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+      nav?.classList.add("bg-black/80", "backdrop-blur-sm");
+    } else {
+      nav?.classList.remove("bg-black/80", "backdrop-blur-sm");
+    }
+  });
+</script>

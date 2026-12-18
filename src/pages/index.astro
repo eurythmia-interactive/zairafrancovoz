@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import HeroSection from "../components/HeroSection.astro";
+import AboutSection from "../components/AboutSection.astro";
+import DiscographySection from "../components/DiscographySection.astro";
+import ConcertsSection from "../components/ConcertsSection.astro";
+import CollageSection from "../components/CollageSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Zaira Franco | Sitio Oficial">
+  <Navigation />
+  <main>
+    <HeroSection />
+    <AboutSection />
+    <DiscographySection />
+    <ConcertsSection />
+    <CollageSection />
+    <ContactSection />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // ── Parallax Effect ──
+  // Replicates the Divi-style parallax where background images
+  // move at a different speed than the foreground content.
+  function initParallax() {
+    const sections = document.querySelectorAll("[data-parallax-speed]");
+
+    if (!sections.length) return;
+
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      sections.forEach((section) => {
+        const speed = parseFloat(
+          section.getAttribute("data-parallax-speed") || "0.5"
+        );
+        const bg = section.querySelector("[data-parallax-bg]");
+        if (!bg) return;
+
+        const rect = section.getBoundingClientRect();
+        const sectionTop = rect.top + scrollY;
+        const sectionHeight = section.offsetHeight;
+
+        // Only animate when section is in view
+        if (
+          scrollY + windowHeight > sectionTop &&
+          scrollY < sectionTop + sectionHeight
+        ) {
+          const offset = (scrollY - sectionTop) * speed;
+          bg.style.transform = `translate3d(0, ${offset}px, 0)`;
+        }
+      });
+
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateParallax(); // Initial call
+  }
+
+  // ── Fade-in Animations (Intersection Observer) ──
+  function initFadeAnimations() {
+    const fadeElements = document.querySelectorAll(
+      ".fade-in, .fade-in-left, .fade-in-right"
+    );
+
+    if (!fadeElements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    fadeElements.forEach((el) => observer.observe(el));
+  }
+
+  // Initialize on DOM ready
+  document.addEventListener("DOMContentLoaded", () => {
+    initParallax();
+    initFadeAnimations();
+  });
+</script>

@@ -1,0 +1,72 @@
+---
+import ParallaxSection from "./ParallaxSection.astro";
+---
+
+<ParallaxSection
+  image="/images/1000x933_about.jpg"
+  overlay="gradient-white-top"
+  speed={0.4}
+  minHeight="100vh"
+  id="acerca-de"
+>
+  <div class="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-24 md:py-32">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Image Column -->
+      <div class="fade-in-left">
+        <div class="relative">
+          <img
+            src="/images/1000x933_about.jpg"
+            alt="Zaira Franco"
+            class="w-full h-auto rounded-lg shadow-2xl"
+          />
+          <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-accent/30 rounded-lg -z-10"></div>
+        </div>
+      </div>
+
+      <!-- Text Column -->
+      <div class="fade-in-right">
+        <h2 class="section-heading text-dark mb-8">Acerca de mí</h2>
+        <div class="space-y-6 text-lg leading-relaxed text-gray-700">
+          <p>
+            Zaira Franco, cantante, compositora y maestra de canto mexicana,
+            reconocida por la potencia, versatilidad y expresividad de su voz con
+            más de 27 años de trayectoria. Se ha presentado en gran cantidad de
+            foros de México, América Latina y Europa. Elegida en 2017 por la Expo
+            iberoamericana de Música. Su formación literaria la hace parte de los
+            Festivales de poesía Ignacio Rodríguez Galván de Tizayuca Hidalgo,
+            Literatura al mar, de la guajira colombiana y el Festival Internacional
+            de poesía de la Habana en 2018. Siempre presente en la escena de la
+            Ciudad de México; sobresalen sus tributos a Amy Winehouse, Janis Joplin,
+            Etta James, David Bowie, Björk, y Portishead.
+          </p>
+          <p>
+            Su música personal sabe a fusión latina, con una raíz poética profunda
+            y existencialista que se torna festiva. En el 2025 lanzó un nuevo
+            álbum: "Si tú no me deseas". Sumándose a su primer disco "Tumbalá" del
+            año 2017; además de lanzar varios sencillos como solista y
+            colaboraciones con legendarias bandas mexicanas como Riesgo de contagio,
+            Los músicos de José y Oz de León de La Castañeda; los duetos con los
+            cantautores Daniel Cros de España con el tema Jamás me curaré y Eugênio
+            de Castro de Brasil con el tema Entre Dóis Caminhos. Actualmente está
+            cocinando y ya presentando en vivo su próximo álbum: "La era del
+            cinismo".
+          </p>
+          <p>
+            Artista diversa, también forma parte de otras agrupaciones como Combo
+            Movox, al lado del Señor González de Botellita de Jerez. Del 2022 al
+            2025 formó parte del coro El Palomar, con quienes estrenó en 2023 un
+            arreglo vocal de su composición Nandá, una canción-oración para el agua
+            en el Teatro de la Ciudad Esperanza Iris. Actualmente El Palomar está
+            por lanzar su primer disco donde Nandá en versión coral será lanzada en
+            plataformas. Forma parte también de la Orquesta 24 Cuadros, con el trío
+            vocal Las Unicornio, con quienes en 2025 estrenó el álbum Down in
+            Mexico, al lado de Mayumi Toyoda y Ximena Mor. Es vocalista del
+            proyecto alternativo "Water elektro blues para el fin del mundo" con dos
+            álbumes en plataformas. También fue parte del Cuarteto Mexicano de
+            Jazz, dirigido por el maestro Francisco Téllez.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ParallaxSection>

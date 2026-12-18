@@ -1,0 +1,38 @@
+---
+interface Props {
+  image: string;
+  overlay?: "gradient-white-bottom" | "gradient-dark-bottom" | "gradient-black-bottom" | "gradient-white-top" | "none";
+  speed?: number;
+  minHeight?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  image,
+  overlay = "none",
+  speed = 0.5,
+  minHeight = "100vh",
+  id = "",
+  class: className = "",
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class={`parallax-section ${className}`}
+  style={`min-height: ${minHeight}`}
+  data-parallax-speed={speed}
+>
+  <div
+    class="parallax-bg"
+    style={`background-image: url('${image}')`}
+    data-parallax-bg
+  ></div>
+  {overlay !== "none" && (
+    <div class={`parallax-overlay ${overlay}`}></div>
+  )}
+  <div class="parallax-content">
+    <slot />
+  </div>
+</section>

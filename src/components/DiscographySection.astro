@@ -1,0 +1,137 @@
+---
+import ParallaxSection from "./ParallaxSection.astro";
+
+const albums = [
+  {
+    title: "Tumbalá",
+    image: "/images/zaira-album-1.jpg",
+    year: "2017",
+  },
+  {
+    title: "Si tú no me deseas",
+    image: "/images/zaira-album-2.jpg",
+    year: "2025",
+  },
+  {
+    title: "La era del cinismo",
+    image: "/images/zaira-album-3.jpg",
+    year: "Próximamente",
+  },
+  {
+    title: "Down in Mexico (Las Unicornio)",
+    image: "/images/zaira-album-4.jpg",
+    year: "2025",
+  },
+  {
+    title: "Water elektro blues Vol. 1",
+    image: "/images/zaira-album-5.jpg",
+    year: "2023",
+  },
+  {
+    title: "Water elektro blues Vol. 2",
+    image: "/images/zaira-album-6.jpg",
+    year: "2024",
+  },
+];
+---
+
+<ParallaxSection
+  image="/images/1000x907_discography.jpg"
+  overlay="gradient-dark-bottom"
+  speed={0.5}
+  minHeight="100vh"
+  id="discografia"
+>
+  <div class="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-24 md:py-32">
+    <!-- Heading -->
+    <div class="text-center text-white mb-16 fade-in">
+      <h2 class="section-heading">Discografía</h2>
+      <p class="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
+        Un recorrido musical a través de los álbums que han definido la carrera
+        de Zaira Franco.
+      </p>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="relative fade-in">
+      <!-- Left Arrow -->
+      <button
+        class="carousel-arrow carousel-arrow-left absolute left-4 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        data-carousel-prev
+        aria-label="Anterior"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Carousel -->
+      <div class="carousel-wrapper overflow-x-auto" data-carousel>
+        <div class="carousel-container">
+          {albums.map((album) => (
+            <div class="carousel-item w-48 md:w-56 flex-shrink-0">
+              <div class="relative group">
+                <img
+                  src={album.image}
+                  alt={album.title}
+                  class="w-full aspect-square object-cover rounded-lg shadow-xl"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <h3 class="text-base md:text-lg font-semibold">{album.title}</h3>
+                  <p class="text-xs md:text-sm text-white/70 mt-1">{album.year}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Arrow -->
+      <button
+        class="carousel-arrow carousel-arrow-right absolute right-4 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        data-carousel-next
+        aria-label="Siguiente"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</ParallaxSection>
+
+<script>
+  // Discography Carousel Navigation
+  const discographyCarousel = document.querySelector('[data-carousel]');
+  const prevBtn = document.querySelector('[data-carousel-prev]');
+  const nextBtn = document.querySelector('[data-carousel-next]');
+
+  if (discographyCarousel && prevBtn && nextBtn) {
+    const scrollAmount = 240;
+
+    function updateArrowStates() {
+      const { scrollLeft, scrollWidth, clientWidth } = discographyCarousel;
+      
+      // Disable prev button if at start
+      prevBtn.disabled = scrollLeft <= 10;
+      
+      // Disable next button if at end
+      nextBtn.disabled = scrollLeft + clientWidth >= scrollWidth - 10;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      discographyCarousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      discographyCarousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    // Update arrows on scroll
+    discographyCarousel.addEventListener('scroll', updateArrowStates);
+    
+    // Initial state
+    updateArrowStates();
+  }
+</script>

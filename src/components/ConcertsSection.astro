@@ -1,0 +1,149 @@
+---
+import ParallaxSection from "./ParallaxSection.astro";
+
+const concerts = [
+  {
+    title: "Tributo a Amy Winehouse",
+    image: "/images/296x294_concert_1.jpg",
+    venue: "Lunario del Auditorio Nacional",
+    city: "Ciudad de México",
+  },
+  {
+    title: "Tumbalá Tour",
+    image: "/images/296x294_concert_2.jpg",
+    venue: "Teatro de la Ciudad",
+    city: "Ciudad de México",
+  },
+  {
+    title: "Tributo a Janis Joplin",
+    image: "/images/296x294_concert_3.jpg",
+    venue: "Ludwig Forum",
+    city: "Aachen, Alemania",
+  },
+  {
+    title: "Expo Iberoamericana de Música",
+    image: "/images/297x294_concert_4.jpg",
+    venue: "Centro de Artes",
+    city: "Madrid, España",
+  },
+  {
+    title: "Si tú no me deseas Tour",
+    image: "/images/298x294_concert_5.jpg",
+    venue: "Pepsi Center",
+    city: "Ciudad de México",
+  },
+  {
+    title: "Nandá - El Palomar",
+    image: "/images/297x295_concert_6.jpg",
+    venue: "Teatro de la Ciudad Esperanza Iris",
+    city: "Ciudad de México",
+  },
+  {
+    title: "Tributo a David Bowie",
+    image: "/images/297x294_concert_7.jpg",
+    venue: "Foro Alicia",
+    city: "Ciudad de México",
+  },
+];
+---
+
+<ParallaxSection
+  image="/images/1000x952_concerts.jpg"
+  overlay="gradient-dark-bottom"
+  speed={0.5}
+  minHeight="100vh"
+  id="conciertos"
+>
+  <div class="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-24 md:py-32">
+    <!-- Heading -->
+    <div class="text-center text-white mb-16 fade-in">
+      <h2 class="section-heading">Conciertos en vivo</h2>
+      <p class="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
+        Momentos memorables en los escenarios más importantes de México, América Latina y Europa.
+      </p>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="relative fade-in">
+      <!-- Left Arrow -->
+      <button
+        class="carousel-arrow carousel-arrow-left absolute left-4 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        data-concerts-prev
+        aria-label="Anterior"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Carousel -->
+      <div class="carousel-wrapper overflow-x-auto" data-concerts>
+        <div class="carousel-container">
+          {concerts.map((concert) => (
+            <div class="carousel-item w-60 md:w-72 flex-shrink-0">
+              <div class="relative group">
+                <img
+                  src={concert.image}
+                  alt={concert.title}
+                  class="w-full aspect-video object-cover rounded-lg shadow-xl"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <h3 class="text-base md:text-lg font-semibold">{concert.title}</h3>
+                  <p class="text-xs md:text-sm text-white/70 mt-1">{concert.venue}</p>
+                  <p class="text-xs md:text-sm text-white/60">{concert.city}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Arrow -->
+      <button
+        class="carousel-arrow carousel-arrow-right absolute right-4 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        data-concerts-next
+        aria-label="Siguiente"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</ParallaxSection>
+
+<script>
+  // Concerts Carousel Navigation
+  const concertsCarousel = document.querySelector('[data-concerts]');
+  const concertsPrevBtn = document.querySelector('[data-concerts-prev]');
+  const concertsNextBtn = document.querySelector('[data-concerts-next]');
+
+  if (concertsCarousel && concertsPrevBtn && concertsNextBtn) {
+    const scrollAmount = 300;
+
+    function updateConcertsArrowStates() {
+      const { scrollLeft, scrollWidth, clientWidth } = concertsCarousel;
+      
+      // Disable prev button if at start
+      concertsPrevBtn.disabled = scrollLeft <= 10;
+      
+      // Disable next button if at end
+      concertsNextBtn.disabled = scrollLeft + clientWidth >= scrollWidth - 10;
+    }
+
+    concertsPrevBtn.addEventListener('click', () => {
+      concertsCarousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    concertsNextBtn.addEventListener('click', () => {
+      concertsCarousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    // Update arrows on scroll
+    concertsCarousel.addEventListener('scroll', updateConcertsArrowStates);
+    
+    // Initial state
+    updateConcertsArrowStates();
+  }
+</script>
