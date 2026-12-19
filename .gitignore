@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 .wrangler/
 worker-configuration.d.ts
+
+# cloudflare build output
+.cloudflare/
+
+# saved html files
+html/
